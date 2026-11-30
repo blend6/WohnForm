@@ -20,7 +20,7 @@
   --line-d:     rgba(255,255,255,.14);
 
   /* Typo */
-  --f: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f: 'Archivo Variable', 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   /* Raum */
   --wrap: 1240px;

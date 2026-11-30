@@ -3,7 +3,8 @@ import { reactive, ref } from 'vue'
 import { contact, topics } from '../data/site'
 import { sendInquiry } from '../composables/useEmailJs'
 
-const empty = () => ({ name: '', email: '', tel: '', topic: topics[0], msg: '' })
+const props = defineProps<{ topic?: string }>()
+const empty = () => ({ name: '', email: '', tel: '', topic: props.topic && topics.includes(props.topic) ? props.topic : topics[0], msg: '' })
 const form = reactive(empty())
 const errors = reactive({ name: false, email: false })
 const status = ref<'idle' | 'sending' | 'ok' | 'error'>('idle')

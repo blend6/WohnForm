@@ -1,0 +1,91 @@
+/* ═══ UNTERSEITEN: Leistungsseiten, Einsatzgebiet, Rechtliches ═══ */
+
+/* H1 im Startseiten-Hero (Eyebrow-Optik, bessere Lesbarkeit auf Dunkel) */
+.hero h1.eyebrow{color:var(--muted-2)}
+/* Claim ist kein H1 mehr – Optik der Überschrift beibehalten */
+p.hero-title{font-weight:800;line-height:1.05}
+
+/* Kopfbereich der Unterseiten */
+.page-hero{
+  background:var(--ink);color:#fff;position:relative;overflow:hidden;
+  padding-block:clamp(130px,16vw,190px) clamp(64px,8vw,110px);
+}
+.page-hero::before{
+  content:"";position:absolute;inset:0;opacity:.1;pointer-events:none;
+  background-image:linear-gradient(var(--line-d) 1px,transparent 1px),linear-gradient(90deg,var(--line-d) 1px,transparent 1px);
+  background-size:88px 88px;
+  mask-image:radial-gradient(110% 80% at 30% 30%,#000 20%,transparent 76%);
+}
+.page-hero .wrap{position:relative}
+.page-hero .eyebrow{color:var(--muted-2)}
+.page-hero-sm{padding-block:clamp(120px,14vw,160px) clamp(40px,5vw,64px)}
+.page-title{font-size:clamp(2.25rem,5.4vw,4.5rem);letter-spacing:-.04em;max-width:18ch}
+.page-hero .hero-sub{max-width:60ch}
+.page-hero .btn-solid{--bg:#fff;--fg:var(--ink);color:var(--ink)}
+.page-hero .btn-solid::after{background:var(--ink)}
+.page-hero .btn-solid:hover{color:#fff}
+.page-hero .btn-ghost{border-color:rgba(255,255,255,.28);color:#fff}
+.page-hero .btn-ghost::after{background:#fff}
+.page-hero .btn-ghost:hover{color:var(--ink);border-color:#fff}
+
+.crumbs{display:flex;flex-wrap:wrap;gap:10px;font-size:.8125rem;color:rgba(255,255,255,.5);margin-bottom:34px}
+.crumbs a{color:rgba(255,255,255,.75);transition:color .3s}
+.crumbs a:hover{color:#fff}
+
+/* Fließtext */
+.prose > p{font-size:1.0625rem;color:var(--graphite);line-height:1.75;margin-top:18px}
+.prose > p:first-child{margin-top:0}
+.prose h2{margin-bottom:8px}
+.prose h2 + p{margin-top:22px}
+.prose-narrow{max-width:860px}
+.prose .check{margin-top:36px}
+
+.sp-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,96px);align-items:start}
+.sp-figure{overflow:hidden;background:var(--paper-2)}
+.sp-figure img{width:100%;height:100%;max-height:640px;object-fit:cover}
+
+/* Karten-Link auf der Startseite */
+.card-link{
+  display:inline-flex;gap:8px;margin-top:24px;font-size:.875rem;font-weight:700;letter-spacing:.01em;
+  border-bottom:1px solid currentColor;padding-bottom:2px;position:relative;z-index:1;
+}
+.card-link span{transition:transform .4s var(--e)}
+.card-link:hover span{transform:translateX(4px)}
+
+/* FAQ */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:22px 4px}
+.faq summary{
+  cursor:pointer;list-style:none;font-weight:700;font-size:1.0625rem;letter-spacing:-.01em;
+  display:flex;justify-content:space-between;gap:20px;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;font-weight:400;line-height:1;transition:transform .4s var(--e);flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:12px;color:var(--muted);line-height:1.7;max-width:70ch}
+
+/* Einsatzgebiet */
+.area-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:center}
+.area-list{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.area-list li{border:1px solid var(--line);padding:10px 18px;font-weight:600;font-size:.9375rem}
+
+/* Weitere Leistungen */
+.sp-links{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.sp-links a{display:flex;flex-direction:column;gap:18px;padding:28px 24px;background:var(--paper);font-weight:700;height:100%;transition:background .4s var(--e),color .4s var(--e)}
+.sp-links a:hover{background:var(--ink);color:#fff}
+.sp-links .ico{width:56px;height:56px}
+.sp-links a:hover .ico .s{stroke:#fff}
+
+/* Rechtstexte */
+.legal h2{font-size:1.375rem;margin-top:44px}
+.legal h2:first-child{margin-top:0}
+.legal a{text-decoration:underline;text-underline-offset:3px}
+.legal-date{color:var(--muted)!important;font-size:.875rem!important;margin-top:44px!important}
+
+@media (max-width:1080px){
+  .sp-links{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:760px){
+  .sp-intro,.area-grid{grid-template-columns:1fr}
+  .sp-links{grid-template-columns:repeat(2,1fr)}
+}

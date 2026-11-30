@@ -18,11 +18,11 @@ export const contact = {
 export const brands = ['VEKA', 'GEALAN', 'SCHÜCO'] as const
 
 export const navLinks: NavLink[] = [
-  { href: '#leistungen', label: 'Leistungen' },
-  { href: '#aufbau', label: 'Technik' },
-  { href: '#ablauf', label: 'Ablauf' },
-  { href: '#referenzen', label: 'Referenzen' },
-  { href: '#ueber-uns', label: 'Über uns' },
+  { href: '/#leistungen', label: 'Leistungen' },
+  { href: '/#aufbau', label: 'Technik' },
+  { href: '/#ablauf', label: 'Ablauf' },
+  { href: '/#referenzen', label: 'Referenzen' },
+  { href: '/#ueber-uns', label: 'Über uns' },
 ]
 
 export const trust: TrustItem[] = [
@@ -33,22 +33,22 @@ export const trust: TrustItem[] = [
 ]
 
 export const services: Service[] = [
-  { icon: 'window', title: 'Fenster',
+  { icon: 'window', slug: 'fenster-peiting', title: 'Fenster',
     text: 'Hochwertige Fensterlösungen von VEKA, GEALAN und SCHÜCO — in Kunststoff, Aluminium oder Holz. Für mehr Licht, bessere Dämmung und ein modernes Zuhause.',
     chips: ['3-fach Verglasung', 'RC2 Sicherheit', 'Uw ab 0,73'] },
-  { icon: 'door', title: 'Türen',
+  { icon: 'door', slug: 'tueren-peiting', title: 'Türen',
     text: 'Sichere, stilvolle und energieeffiziente Haustüren, Innentüren und Nebeneingangstüren — individuell auf Ihre Bedürfnisse abgestimmt.',
     chips: ['Haustüren', 'Innentüren', 'Nebeneingang'] },
-  { icon: 'shutter', title: 'Rollläden',
+  { icon: 'shutter', slug: 'rolllaeden-peiting', title: 'Rollläden',
     text: 'Manuell oder elektrisch — für Komfort, Sichtschutz und optimalen Wärmeschutz. Nachrüstung im Bestand inklusive.',
     chips: ['Elektrisch', 'Smart Home', 'Nachrüstung'] },
-  { icon: 'mesh', title: 'Insektenschutz',
+  { icon: 'mesh', slug: 'insektenschutz-peiting', title: 'Insektenschutz',
     text: 'Individuelle Lösungen für Fenster und Türen — frische Luft ohne lästige Insekten. Als Spannrahmen, Plissee oder Drehtür.',
     chips: ['Spannrahmen', 'Plissee', 'Drehtür'] },
-  { icon: 'garage', title: 'Garagentore',
+  { icon: 'garage', slug: 'garagentore-peiting', title: 'Garagentore',
     text: 'Funktional, robust und modern — Sektionaltore und Rolltore für eine sichere und komfortable Zufahrt. Mit Funkantrieb oder App-Steuerung.',
     chips: ['Sektionaltor', 'Rolltor', 'Antrieb'] },
-  { icon: 'sun', title: 'Sonnenschutz',
+  { icon: 'sun', slug: 'sonnenschutz-peiting', title: 'Sonnenschutz',
     text: 'Markisen, Raffstores und Screens — für ein angenehmes Wohlfühlklima zu jeder Zeit, drinnen wie draußen.',
     chips: ['Markisen', 'Raffstore', 'Screens'] },
 ]

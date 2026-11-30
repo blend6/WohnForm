@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { steps } from '../data/site'
+
+withDefaults(defineProps<{ heading?: string }>(), { heading: 'In vier Schritten zum neuen Fenster.' })
 </script>
 
 <template>
@@ -7,7 +9,7 @@ import { steps } from '../data/site'
     <div class="wrap">
       <header class="sec-head center">
         <p class="eyebrow reveal">So arbeiten wir</p>
-        <h2 class="reveal">In vier Schritten zum neuen Fenster.</h2>
+        <h2 class="reveal">{{ heading }}</h2>
       </header>
 
       <ol class="timeline">

@@ -1,25 +1,16 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import ThePreloader from './components/ThePreloader.vue'
 import SiteNav from './components/SiteNav.vue'
-import HeroSection from './components/HeroSection.vue'
-import TrustBar from './components/TrustBar.vue'
-import ServicesSection from './components/ServicesSection.vue'
-import InteriorBand from './components/InteriorBand.vue'
-import ExplodeSection from './components/ExplodeSection.vue'
-import WhySection from './components/WhySection.vue'
-import StepsSection from './components/StepsSection.vue'
-import ReferencesSection from './components/ReferencesSection.vue'
-import QuoteSection from './components/QuoteSection.vue'
-import ContactSection from './components/ContactSection.vue'
 import SiteFooter from './components/SiteFooter.vue'
-import { useScrollMotion } from './composables/useScrollMotion'
 
-useScrollMotion()
-
-/* Preloader: nach dem Laden ausblenden, Sicherheitsnetz nach 3,2 s */
+/* Preloader nur beim Einstieg über die Startseite – Besucher aus Google landen auf Leistungsseiten sofort im Inhalt */
+const route = useRoute()
+const showPre = route.path === '/'
 const preDone = ref(false)
 onMounted(() => {
+  if (!showPre) return
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const hide = () => { preDone.value = true }
   const onLoad = () => setTimeout(hide, reduced ? 0 : 1500)
@@ -30,19 +21,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <ThePreloader :done="preDone" />
+  <ThePreloader v-if="showPre" :done="preDone" />
   <SiteNav />
-  <main id="top">
-    <HeroSection />
-    <TrustBar />
-    <ServicesSection />
-    <InteriorBand />
-    <ExplodeSection />
-    <WhySection />
-    <StepsSection />
-    <ReferencesSection />
-    <QuoteSection />
-    <ContactSection />
-  </main>
+  <RouterView />
   <SiteFooter />
 </template>

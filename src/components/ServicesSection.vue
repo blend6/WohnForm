@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router'
 import ServiceIcon from './ServiceIcon.vue'
 import { services } from '../data/site'
 import detail from '../assets/img/detail.webp'
@@ -19,6 +20,7 @@ import detail from '../assets/img/detail.webp'
           <h3>{{ s.title }}</h3>
           <p>{{ s.text }}</p>
           <ul class="chips"><li v-for="c in s.chips" :key="c">{{ c }}</li></ul>
+          <RouterLink :to="`/${s.slug}/`" class="card-link">{{ s.title }} in Peiting <span aria-hidden="true">→</span></RouterLink>
         </article>
       </div>
 

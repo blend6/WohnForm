@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router'
 import BrandMark from './BrandMark.vue'
 import { contact, services, brands } from '../data/site'
 
@@ -17,12 +18,12 @@ const year = new Date().getFullYear()
 
       <div class="f-col">
         <h4>Leistungen</h4>
-        <a v-for="s in services" :key="s.title" href="#leistungen">{{ s.title }}</a>
+        <RouterLink v-for="s in services" :key="s.title" :to="`/${s.slug}/`">{{ s.title }} in Peiting</RouterLink>
       </div>
 
       <div class="f-col">
         <h4>Unternehmen</h4>
-        <a href="#ueber-uns">Über uns</a><a href="#referenzen">Referenzen</a><a href="#ablauf">Ablauf</a><a href="#kontakt">Kontakt</a>
+        <RouterLink to="/#ueber-uns">Über uns</RouterLink><RouterLink to="/#referenzen">Referenzen</RouterLink><RouterLink to="/#ablauf">Ablauf</RouterLink><RouterLink to="/#kontakt">Kontakt</RouterLink>
       </div>
 
       <div class="f-col">
@@ -37,7 +38,7 @@ const year = new Date().getFullYear()
 
     <div class="wrap footer-bar">
       <span>© {{ year }} WOHNFORM-BP · Fenster · Türen · Rollläden</span>
-      <span class="f-legal"><a href="#">Impressum</a><a href="#">Datenschutz</a></span>
+      <span class="f-legal"><RouterLink to="/impressum/">Impressum</RouterLink><RouterLink to="/datenschutz/">Datenschutz</RouterLink></span>
     </div>
   </footer>
 </template>
